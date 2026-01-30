@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Product Filter</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+        select {
+            padding: 8px;
+            margin-bottom: 20px;
+            font-size: 16px;
+        }
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+        }
+        .card {
+            border: 1px solid #ccc;
+            padding: 15px;
+            text-align: center;
+            border-radius: 8px;
+        }
+        button {
+            color: antiquewhite;
+            background: rgb(34, 55, 215);
+            border-radius: 20px;
+            padding: 10px 20px;
+    }
+    div{
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: large;
+        font-weight: bold;
+    }
+    </style>
+</head>
+<body>
+    <h2>Product Filter</h2>
+    <select onchange="filterProducts()" id="category">
+        <option value="all">All</option>
+        <option value="mobile">Mobile</option>
+        <option value="clothings">Clothings</option>
+        <option value="laptop">Laptop</option>
+        <option value="headphone">Headphone</option>
+    </select>
+    <div class="products" id="productList">
+        <div class="card" data-type="mobile">iPhone<br><br>
+            <label>Rs.20,000</label><br>
+            <button>Mobile</button>
+        </div>
+        <div class="card" data-type="laptop">HP<br><br>
+            <label>Rs.99,999</label><br>
+            <button>Laptop</button>
+        </div>
+        <div class="card" data-type="mobile">Samsung<br><br>
+            <label>Rs.7,999</label><br>
+            <button>Mobile</button>
+        </div>
+        <div class="card" data-type="clothings">H&M T-shirt<br><br>
+            <label>Rs.999</label><br>
+            <button>Clothings</button>
+        </div>
+        <div class="card" data-type="laptop">Dell<br><br>
+            <label>Rs.70,999</label><br>
+            <button>Laptop</button>
+        </div>
+        <div class="card" data-type="clothings">Zoro Headband<br><br>
+            <label>Rs.699</label><br>
+            <button>Clothings</button>
+        </div>
+        <div class="card" data-type="laptop">Acer<br><br>
+            <label>Rs.61,999</label><br>
+            <button>Laptop</button>
+        </div>
+    </div>
+    <script>
+        function filterProducts() {
+            let category = document.getElementById("category").value;
+            let products = document.querySelectorAll(".card");
+            products.forEach(product => {
+                if (category === "all" || product.dataset.type === category) {
+                    product.style.display = "block";
+                } else {
+                    product.style.display = "none";
+                }
+            });
+        }
+    </script>
+</body>
+</html>
